@@ -95,11 +95,13 @@ const upgradeDefs=[
  {id:'mastery',icon:'👑',name:'BOX MASTERY',desc:'A little extra payout from every box tier.',base:950,color:'#ffc96b',effect:l=>'+'+(l*3)+'% all box payouts'}
 ];
 if(!state.upgrades){const old=Array.isArray(state.owned)?state.owned:[];const count=(start,end)=>old.slice(start,end).filter(Boolean).length;state.upgrades={value:count(0,10)+count(30,40)+count(50,60)+count(70,90),luck:count(10,20)+count(60,70),speed:count(20,30),idle:count(40,50)};}
-for(const d of upgradeDefs)if(typeof state.upgrades[d.id]!=='number')state.upgrades[d.id]=0;\nif(typeof state.streak!=='number')state.streak=0;
+for(const d of upgradeDefs)if(typeof state.upgrades[d.id]!=='number')state.upgrades[d.id]=0;
+if(typeof state.streak!=='number')state.streak=0;
 const upgradeCost=d=>Math.floor(d.base*Math.pow(1.42,state.upgrades[d.id]));
 const power=()=>1+state.upgrades.value*.18+state.upgrades.idle*.025+state.upgrades.mastery*.03;
 const luck=()=>state.upgrades.luck*1.25;
-const tapsRequired=()=>Math.max(3,10-Math.floor(state.upgrades.speed/2)-Math.floor(state.upgrades.tap/5));\nconst boxCost=i=>Math.floor(boxes[i][2]*(1-Math.min(.4,state.upgrades.discount*.012)));
+const tapsRequired=()=>Math.max(3,10-Math.floor(state.upgrades.speed/2)-Math.floor(state.upgrades.tap/5));
+const boxCost=i=>Math.floor(boxes[i][2]*(1-Math.min(.4,state.upgrades.discount*.012)));
 function render(){
  $('coins').textContent=fmt(state.coins);$('opened').textContent=fmt(state.opened);$('power').textContent='x'+power().toFixed(2);$('luck').textContent=luck().toFixed(1)+'%';
  $('boxName').textContent=boxes[state.box][0].toUpperCase();
@@ -115,18 +117,24 @@ function render(){
 function notify(t){$('toast').textContent=t;}
 function openBox(){
  if(!state.activeBox)return;
- state.taps++;
+ state.taps+=1+state.upgrades.tap;
  $('crate').classList.remove('opening');void $('crate').offsetWidth;$('crate').classList.add('opening');
  if(state.taps<tapsRequired()){state.last='The box is shaking... '+state.taps+'/'+tapsRequired();$('tapCount').textContent='Tap the box '+tapsRequired()+' times to open it · '+state.taps+'/'+tapsRequired();$('result').textContent=state.last;save();return;}
- const r=Math.random()*100,L=luck();
+ const r=Math.random()*100,L=luck()+state.upgrades.rarity*.35;
  const rarity=r<.8+L*.12?'MYTHIC':r<4+L*.25?'LEGENDARY':r<13+L*.4?'EPIC':r<35+L*.5?'RARE':'COMMON';
  const base={COMMON:5,RARE:15,EPIC:45,LEGENDARY:130,MYTHIC:400}[rarity];
  const icons={COMMON:['🪵','🧱','🪙'],RARE:['💠','🧿','🔩'],EPIC:['💎','👑','🪄'],LEGENDARY:['🏆','🐉','🌟'],MYTHIC:['🌌','🔱','👾']};
  const item=icons[rarity][Math.floor(Math.random()*icons[rarity].length)];
- const reward=Math.floor(base*power()*boxes[state.box][3]*(1+state.upgrades.idle*.05));
+ const key=item+' '+rarity,firstFind=!state.itemCounts[key];
+ state.streak++;
+ const jackpot=Math.random()*100<state.upgrades.jackpot*.7;
+ const streakBoost=Math.min(.3,state.streak*state.upgrades.streak*.006);
+ const firstBonus=firstFind?1+state.upgrades.collector*.08:1;
+ let reward=Math.floor(base*power()*boxes[state.box][3]*(1+state.upgrades.idle*.05+streakBoost)*firstBonus+state.upgrades.salvage*2);
+ if(jackpot)reward*=2;
  state.coins+=reward;state.totalEarned+=reward;state.opened++;state.best=rarity;
- state.itemCounts[item+' '+rarity]=(state.itemCounts[item+' '+rarity]||0)+1;
- state.last=item+'  '+rarity+'  +'+fmt(reward)+' coins';
+ state.itemCounts[key]=(state.itemCounts[key]||0)+1;
+ state.last=item+'  '+rarity+(jackpot?' 🎰 JACKPOT!':'')+(firstFind?' ✨ FIRST FIND':'')+'  +'+fmt(reward)+' coins';
  state.activeBox=false;state.taps=0;$('reward').textContent=item;
  render();save();
 }
