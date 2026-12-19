@@ -91,7 +91,7 @@ const upgradeDefs=[
  {id:'streak',icon:'🔥',name:'HOT STREAK',desc:'Builds a small payout bonus as you keep opening boxes.',base:420,color:'#ff7777',effect:l=>'+'+(l*0.6).toFixed(1)+'% per streak level'},
  {id:'collector',icon:'📚',name:'COLLECTOR BONUS',desc:'Earns more when you discover a loot item for the first time.',base:520,color:'#f1d36b',effect:l=>'+'+(l*8)+'% first-find bonus'},
  {id:'rarity',icon:'🌈',name:'RARITY BOOST',desc:'Adds extra weight to Epic, Legendary and Mythic drops.',base:650,color:'#e58be8',effect:l=>'+'+(l*0.35).toFixed(2)+'% high-tier odds'},
- {id:'tap',icon:'👊',name:'HEAVY HITTER',desc:'Each tap counts as extra work towards opening a box.',base:780,color:'#a7b2ff',effect:l=>'+'+(l*1)+' tap progress'},
+ {id:'tap',icon:'👊',name:'HEAVY HITTER',desc:'Each tap counts as extra work towards opening a box.',base:780,color:'#a7b2ff',effect:l=>'+'+Math.floor(l/5)+' tap progress per tap'},
  {id:'mastery',icon:'👑',name:'BOX MASTERY',desc:'A little extra payout from every box tier.',base:950,color:'#ffc96b',effect:l=>'+'+(l*3)+'% all box payouts'}
 ];
 if(!state.upgrades){const old=Array.isArray(state.owned)?state.owned:[];const count=(start,end)=>old.slice(start,end).filter(Boolean).length;state.upgrades={value:count(0,10)+count(30,40)+count(50,60)+count(70,90),luck:count(10,20)+count(60,70),speed:count(20,30),idle:count(40,50)};}
@@ -100,7 +100,7 @@ if(typeof state.streak!=='number')state.streak=0;
 const upgradeCost=d=>Math.floor(d.base*Math.pow(1.42,state.upgrades[d.id]));
 const power=()=>1+state.upgrades.value*.18+state.upgrades.idle*.025+state.upgrades.mastery*.03;
 const luck=()=>state.upgrades.luck*1.25;
-const tapsRequired=()=>Math.max(3,10-Math.floor(state.upgrades.speed/2)-Math.floor(state.upgrades.tap/5));
+const tapsRequired=()=>Math.max(3,10-Math.floor(state.upgrades.speed/2));
 const boxCost=i=>Math.floor(boxes[i][2]*(1-Math.min(.4,state.upgrades.discount*.012)));
 function render(){
  $('coins').textContent=fmt(state.coins);$('opened').textContent=fmt(state.opened);$('power').textContent='x'+power().toFixed(2);$('luck').textContent=luck().toFixed(1)+'%';
@@ -117,7 +117,7 @@ function render(){
 function notify(t){$('toast').textContent=t;}
 function openBox(){
  if(!state.activeBox)return;
- state.taps+=1+state.upgrades.tap;
+ state.taps+=1+Math.floor(state.upgrades.tap/5);
  $('crate').classList.remove('opening');void $('crate').offsetWidth;$('crate').classList.add('opening');
  if(state.taps<tapsRequired()){state.last='The box is shaking... '+state.taps+'/'+tapsRequired();$('tapCount').textContent='Tap the box '+tapsRequired()+' times to open it · '+state.taps+'/'+tapsRequired();$('result').textContent=state.last;save();return;}
  const r=Math.random()*100,L=luck()+state.upgrades.rarity*.35;
