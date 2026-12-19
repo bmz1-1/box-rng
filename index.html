@@ -29,10 +29,44 @@
 .skillNode.locked{opacity:.62}
 .skillNode.locked button{background:#302738;border-color:#51465b;color:#b6a9c0}
 @media(min-width:650px){.skillmap{grid-template-columns:repeat(10,150px)}.skillmap .branch{width:150px}}
+
+/* Clean, compact skill-tree presentation */
+.skillPanel{padding:16px;background:linear-gradient(145deg,#292039,#201a2c);border-color:#59476d}
+.skillHeading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.skillHeading h2{font-size:24px;margin:2px 0 3px}
+.skillHeading p{font-size:12px;margin:0;max-width:270px}
+.eyebrow{font-size:9px;letter-spacing:2px;color:#b99bd9;font-weight:900}
+.treeRank{min-width:82px;padding:10px;border:1px solid #665174;background:#352944;border-radius:12px;text-align:center}
+.treeRank b{display:block;font-size:22px;color:#ffe0a0}
+.treeRank small{font-size:8px;color:#c8bad5;letter-spacing:1px}
+.treeLegend{display:flex;gap:15px;flex-wrap:wrap;font-size:10px;color:#c9bdd3;margin:8px 0 14px}
+.treeLegend span{display:flex;align-items:center;gap:5px}
+.legendDot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.legendDot.ready{background:#65d5a0;box-shadow:0 0 8px #65d5a0}
+.legendDot.lockedDot{background:#786b83}
+.skillmap{display:grid;grid-template-columns:1fr;gap:12px}
+.upgradeCard{position:relative;overflow:hidden;padding:14px;border:1px solid #51425f;border-radius:16px;background:linear-gradient(150deg,#382b47,#292033 70%);box-shadow:0 5px 12px #100b1770}
+.upgradeCard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);opacity:.8}
+.upgradeCard.affordable{border-color:color-mix(in srgb,var(--accent) 65%,#59476d);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 16%,transparent),0 6px 15px #100b1770}
+.upgradePath{font-size:9px;letter-spacing:1.7px;color:var(--accent);font-weight:900;margin-bottom:10px}
+.upgradeTop{display:flex;align-items:center;gap:12px}
+.upgradeIcon{width:54px;height:54px;flex:0 0 54px;border-radius:15px;display:grid;place-items:center;font-size:27px;background:color-mix(in srgb,var(--accent) 18%,#241c30);border:1px solid color-mix(in srgb,var(--accent) 55%,#473850);box-shadow:inset 0 1px #ffffff18}
+.upgradeTitle h3{font-size:14px;letter-spacing:.5px;margin:0 0 4px;color:#fff}
+.upgradeTitle p{font-size:11px;line-height:1.35;color:#c5b8d0;margin:0}
+.upgradeLevel{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font-size:10px;color:#cfc2d9;letter-spacing:.8px}
+.upgradeLevel b{font-size:14px;color:#fff}
+.levelCap{color:#9f91ac}
+.levelTrack{height:7px;border-radius:9px;background:#1d1726;overflow:hidden;border:1px solid #493a56}
+.levelTrack span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--accent),#fff0b5);box-shadow:0 0 10px var(--accent)}
+.upgradeEffect{font-size:12px;color:var(--accent);font-weight:800;margin:11px 0}
+.upgradeBuy{width:100%;padding:11px;border-radius:10px;background:linear-gradient(180deg,#5b496d,#3b2d4b);border:1px solid #806b91;font-size:11px;letter-spacing:.4px;box-shadow:0 3px 0 #1b1423}
+.upgradeCard.affordable .upgradeBuy{background:linear-gradient(180deg,#65c99b,#287e6b);border-color:#9cebc8;color:#092b24}
+.upgradeBuy:disabled{background:#302738;border-color:#51465b;color:#a99db2;opacity:.65}
+@media(min-width:650px){.skillmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><header><h1>📦 BOX RNG</h1><div style="display:flex;align-items:center;gap:8px"><div class="wallet"><small>YOUR COINS</small><strong id="coins">50</strong></div><button id="settingsBtn" aria-label="Settings">⚙️</button></div></header><main><nav class="tabs"><button class="active" data-tab="home">📦 PLAY</button><button data-tab="shop">🛒 SHOP</button><button data-tab="skills">🌳 PROGRESSION</button><button data-tab="collection">🏆 STATS</button></nav><div class="stats"><div class="stat"><b id="opened">0</b><small>BOXES OPENED</small></div><div class="stat"><b id="power">x1.00</b><small>REWARD POWER</small></div><div class="stat"><b id="luck">0%</b><small>LUCK BONUS</small></div></div>
 <section id="home"><div class="table"><div class="tabletop"><span>YOUR WORKBENCH</span><span id="boxName">WOODEN CRATE</span></div><div class="scene"><div class="reward" id="reward">✨</div><div class="crate" id="crate" role="button" aria-label="Open box"><div class="lid"></div><div class="front"></div><div class="band"></div><div class="lock">★</div></div><div class="result" id="result">Tap the box 10 times to reveal your loot</div></div><div class="bottomrow"><span class="result" id="tapCount">Tap the box 10 times to open it · 0/10</span></div><div class="tabletop"><span>🪙 COIN PILE</span><span id="ownedBox">1 / 10 BOXES</span></div></div></section>
 <section id="shop" class="hidden"><div class="panel"><h2>🛒 Box Shop</h2><p class="muted">Buy a box to place it on your workbench. You can only have one box on the table at a time. Open it to unlock your next purchase.</p><div class="grid" id="crateList"></div></div><div class="panel"><h2>💡 Shop tips</h2><div class="item"><b>Higher-tier boxes</b><small>Cost more coins, but their loot has a higher payout multiplier.</small></div></div></section>
-<section id="skills" class="hidden"><div class="panel"><h2>🌳 Progression Tree</h2><p class="muted">Explore the upgrade map. Unlock nodes to reveal more paths. Swipe sideways to explore every branch.</p><div class="skillViewport"><div class="skillmap" id="skillmap"></div></div></div></section>
+<section id="skills" class="hidden"><div class="panel skillPanel"><div class="skillHeading"><div><div class="eyebrow">UPGRADE LAB</div><h2>Skill Tree</h2><p class="muted">Upgrade each stat repeatedly. Every level strengthens the same node.</p></div><div class="treeRank"><b id="upgradeCount">0</b><small>TOTAL LEVELS</small></div></div><div class="treeLegend"><span><i class="legendDot ready"></i> Affordable</span><span><i class="legendDot lockedDot"></i> Need coins</span></div><div class="skillmap" id="skillmap"></div></div></section>
 <section id="settings" class="hidden"><div class="panel"><h2>⚙️ Settings</h2><p class="muted">Game options and developer access.</p><div class="item"><b>Developer password</b><small>Enter a password to reveal the local developer panel.</small><input id="devPassword" type="password" placeholder="Enter developer password" style="width:100%;padding:11px;border-radius:9px;background:#201927;color:white;border:1px solid #665173;margin:8px 0"><button id="devUnlock">UNLOCK DEVELOPER PANEL</button><div id="devPanel" class="hidden"><small>Developer panel enabled on this device.</small><button id="devCoins">+10,000 COINS</button><button id="devReset">RESET SAVE</button></div></div></div></section>
 <section id="collection" class="hidden"><div class="panel"><h2>🏆 Collection & Stats</h2><div id="collectionStats"></div></div></section>
 <div class="toast" id="toast"></div><div class="foot">BOX RNG • TABLETOP EDITION • Progress saves automatically</div></main><script>
@@ -46,33 +80,42 @@ if(typeof state.taps!=='number')state.taps=0;
 if(typeof state.activeBox!=='boolean')state.activeBox=true;
 const fmt=n=>n>=1e9?n.toExponential(2):Math.floor(n).toLocaleString();
 const save=()=>localStorage.setItem('boxrng-save',JSON.stringify(state));
-const power=()=>1+state.levels.reduce((a,b)=>a+b,0)*.025+state.owned.filter(Boolean).length*.02;
-const luck=()=>state.levels.slice(10,20).reduce((a,b)=>a+b,0)*.8+state.owned.slice(10,20).filter(Boolean).length*1.5;
-function costFor(i){return Math.floor(35*Math.pow(1.43,i));}
-function canUnlock(i){if(state.owned[i])return false;if(i===0)return true;const branch=Math.floor(i/10),pos=i%10;if(pos===0)return state.owned[0];return state.owned[i-1];}
+const upgradeDefs=[
+ {id:'value',icon:'💰',name:'REWARD VALUE',desc:'All upgrades that increase box payouts are combined here.',detail:'More coins from every box',base:75,color:'#f5c45e',effect:l=>'x'+(1+l*.18).toFixed(2)+' total rewards'},
+ {id:'luck',icon:'🍀',name:'LUCK',desc:'Improves your chances of finding higher rarities.',detail:'Better rare-drop odds',base:110,color:'#66d69a',effect:l=>'+'+(l*1.25).toFixed(1)+'% luck'},
+ {id:'speed',icon:'⚡',name:'OPENING SPEED',desc:'Reduces the number of taps needed to open a box.',detail:'Fewer taps per box',base:140,color:'#69bdf0',effect:l=>Math.max(3,10-Math.floor(l/2))+' taps to open'},
+ {id:'idle',icon:'🤖',name:'BONUS COINS',desc:'Earns extra coins whenever you open a box.',detail:'Extra coins on every opening',base:180,color:'#c49af4',effect:l=>'+'+(l*5)+'% bonus coins'}
+];
+if(!state.upgrades){const old=Array.isArray(state.owned)?state.owned:[];const count=(start,end)=>old.slice(start,end).filter(Boolean).length;state.upgrades={value:count(0,10)+count(30,40)+count(50,60)+count(70,90),luck:count(10,20)+count(60,70),speed:count(20,30),idle:count(40,50)};}
+for(const d of upgradeDefs)if(typeof state.upgrades[d.id]!=='number')state.upgrades[d.id]=0;
+const upgradeCost=d=>Math.floor(d.base*Math.pow(1.42,state.upgrades[d.id]));
+const power=()=>1+state.upgrades.value*.18+state.upgrades.idle*.025;
+const luck=()=>state.upgrades.luck*1.25;
+const tapsRequired=()=>Math.max(3,10-Math.floor(state.upgrades.speed/2));
 function render(){
  $('coins').textContent=fmt(state.coins);$('opened').textContent=fmt(state.opened);$('power').textContent='x'+power().toFixed(2);$('luck').textContent=luck().toFixed(1)+'%';
  $('boxName').textContent=boxes[state.box][0].toUpperCase();
  $('ownedBox').textContent=state.activeBox?'1 BOX ON TABLE':'NO BOX · BUY ONE BELOW';
  $('crate').classList.toggle('hidden',!state.activeBox);
- $('tapCount').textContent=state.activeBox?'Tap the box 10 times to open it · '+state.taps+'/10':'Your box is gone. Buy another one below.';
+ $('tapCount').textContent=state.activeBox?'Tap the box '+tapsRequired()+' times to open it · '+state.taps+'/'+tapsRequired():'Your box is gone. Buy another one below.';
  $('result').textContent=state.last;
  $('crateList').innerHTML=boxes.map((b,i)=>'<div class="item"><b>'+b[1]+' '+b[0]+'</b><small>Spawn cost: '+(b[2]===0?'FREE':fmt(b[2])+' coins')+' · x'+b[3]+' payout</small><button data-spawn="'+i+'" '+(!state.activeBox&&state.coins>=b[2]?'':'disabled')+'>'+(state.activeBox?'BOX ON TABLE':'SPAWN BOX')+'</button></div>').join('');
- $('skillmap').innerHTML=branches.map((b,bi)=>{const colors=['#e6b85c','#69d99d','#65b9ed','#bb91f2','#e78cbe','#73d9d1','#f29b67','#ed7777','#9bafff','#f0d46e'];return '<div class="item branch" style="--branch-color:'+colors[bi]+'"><b>'+b[0]+' '+b[1]+'</b><small>'+b[2]+'</small><div class="branchNodes">'+Array.from({length:10},(_,j)=>{let i=bi*10+j,cost=costFor(i),available=canUnlock(i),owned=state.owned[i];return '<div class="skillNode '+(owned?'owned':available?'available':'locked')+'"><div class="nodeIcon">'+(owned?'✓':b[0])+'</div><div class="nodeInfo"><b>'+nodeNames[j]+'</b><small>LEVEL '+(j+1)+' · '+(bi===1?'LUCK':bi===2?'TAP SPEED':bi===4?'IDLE COINS':'REWARD BOOST')+'</small></div><button data-node="'+i+'" '+(!available||state.coins<cost?'disabled':'')+'>'+(owned?'✓ UNLOCKED':available?'🪙 '+fmt(cost):'🔒 LOCKED')+'</button></div>'}).join('')+'</div></div>'}).join('');
- $('collectionStats').innerHTML='<div class="grid">'+[['Boxes opened',state.opened],['Total coins earned',fmt(state.totalEarned)],['Best rarity',state.best],['Nodes unlocked',state.owned.filter(Boolean).length+'/100'],['Current box',boxes[state.box][0]],['Reward multiplier','x'+(power()*boxes[state.box][3]).toFixed(2)]].map(x=>'<div class="item"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div><h3>Loot collection</h3>'+Object.entries(state.itemCounts).map(([k,v])=>'<div class="item">'+k+' × '+v+'</div>').join('');
+ $('upgradeCount').textContent=upgradeDefs.reduce((n,d)=>n+state.upgrades[d.id],0);
+ $('skillmap').innerHTML=upgradeDefs.map((d,i)=>{const level=state.upgrades[d.id],cost=upgradeCost(d),affordable=state.coins>=cost;return '<article class="upgradeCard '+(affordable?'affordable':'')+'" style="--accent:'+d.color+'"><div class="upgradePath">'+(i===0?'CORE NODE':'BRANCH '+String(i).padStart(2,'0'))+'</div><div class="upgradeTop"><div class="upgradeIcon">'+d.icon+'</div><div class="upgradeTitle"><h3>'+d.name+'</h3><p>'+d.desc+'</p></div></div><div class="upgradeLevel"><span>LEVEL <b>'+level+'</b></span><span class="levelCap">MAX 50</span></div><div class="levelTrack"><span style="width:'+(level/50*100)+'%"></span></div><div class="upgradeEffect">'+d.effect(level)+'</div><button class="upgradeBuy" data-upgrade="'+d.id+'" '+(level>=50||!affordable?'disabled':'')+'>'+(level>=50?'MAX LEVEL':'UPGRADE · 🪙 '+fmt(cost))+'</button></article>'}).join('');
+ $('collectionStats').innerHTML='<div class="grid">'+[['Boxes opened',state.opened],['Total coins earned',fmt(state.totalEarned)],['Best rarity',state.best],['Upgrade levels',upgradeDefs.reduce((n,d)=>n+state.upgrades[d.id],0)],['Current box',boxes[state.box][0]],['Reward multiplier','x'+(power()*boxes[state.box][3]).toFixed(2)]].map(x=>'<div class="item"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div><h3>Loot collection</h3>'+Object.entries(state.itemCounts).map(([k,v])=>'<div class="item">'+k+' × '+v+'</div>').join('');
 }
 function notify(t){$('toast').textContent=t;}
 function openBox(){
  if(!state.activeBox)return;
  state.taps++;
  $('crate').classList.remove('opening');void $('crate').offsetWidth;$('crate').classList.add('opening');
- if(state.taps<10){state.last='The box is shaking... '+state.taps+'/10';$('tapCount').textContent='Tap the box 10 times to open it · '+state.taps+'/10';$('result').textContent=state.last;save();return;}
+ if(state.taps<tapsRequired()){state.last='The box is shaking... '+state.taps+'/'+tapsRequired();$('tapCount').textContent='Tap the box 10 times to open it · '+state.taps+'/10';$('result').textContent=state.last;save();return;}
  const r=Math.random()*100,L=luck();
  const rarity=r<.8+L*.12?'MYTHIC':r<4+L*.25?'LEGENDARY':r<13+L*.4?'EPIC':r<35+L*.5?'RARE':'COMMON';
  const base={COMMON:5,RARE:15,EPIC:45,LEGENDARY:130,MYTHIC:400}[rarity];
  const icons={COMMON:['🪵','🧱','🪙'],RARE:['💠','🧿','🔩'],EPIC:['💎','👑','🪄'],LEGENDARY:['🏆','🐉','🌟'],MYTHIC:['🌌','🔱','👾']};
  const item=icons[rarity][Math.floor(Math.random()*icons[rarity].length)];
- const reward=Math.floor(base*power()*boxes[state.box][3]);
+ const reward=Math.floor(base*power()*boxes[state.box][3]*(1+state.upgrades.idle*.05));
  state.coins+=reward;state.totalEarned+=reward;state.opened++;state.best=rarity;
  state.itemCounts[item+' '+rarity]=(state.itemCounts[item+' '+rarity]||0)+1;
  state.last=item+'  '+rarity+'  +'+fmt(reward)+' coins';
@@ -85,10 +128,10 @@ $('devUnlock').onclick=()=>{if($('devPassword').value==='BOXDEV2026'){$('devPane
 $('devCoins').onclick=()=>{state.coins+=10000;state.totalEarned+=10000;render();save();};
 $('devReset').onclick=()=>{localStorage.removeItem('boxrng-save');location.reload();};
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-spawn],[data-node],[data-tab]');if(!b)return;
+ const b=e.target.closest('[data-spawn],[data-upgrade],[data-tab]');if(!b)return;
  if(b.dataset.tab){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));return;}
  if(b.dataset.spawn!==undefined){const i=+b.dataset.spawn;if(state.activeBox)return;if(state.coins<boxes[i][2]){notify('Not enough coins');return;}state.coins-=boxes[i][2];state.box=i;state.activeBox=true;state.taps=0;state.last='Your '+boxes[i][0]+' is ready. Tap it 10 times!';$('reward').textContent='✨';render();save();return;}
- if(b.dataset.node!==undefined){const i=+b.dataset.node,cost=costFor(i);if(canUnlock(i)&&state.coins>=cost){state.coins-=cost;state.owned[i]=true;render();save();notify('Node unlocked!');}}
+ if(b.dataset.upgrade){const d=upgradeDefs.find(x=>x.id===b.dataset.upgrade);if(!d)return;const level=state.upgrades[d.id],cost=upgradeCost(d);if(level>=50){notify('That upgrade is max level');return;}if(state.coins<cost){notify('Not enough coins');return;}state.coins-=cost;state.upgrades[d.id]++;render();save();notify(d.name+' upgraded to level '+state.upgrades[d.id]+'!');}
 });
 render();
 </script></body></html>
