@@ -135,7 +135,7 @@ const upgradeDefs=[
 if(!state.upgrades){const old=Array.isArray(state.owned)?state.owned:[];const count=(start,end)=>old.slice(start,end).filter(Boolean).length;state.upgrades={value:count(0,10)+count(30,40)+count(50,60)+count(70,90),luck:count(10,20)+count(60,70),speed:count(20,30),idle:count(40,50)};}
 for(const d of upgradeDefs)if(typeof state.upgrades[d.id]!=='number')state.upgrades[d.id]=0;
 if(typeof state.streak!=='number')state.streak=0;
-if(!state.dev)state.dev={infiniteMoney:false,instantOpen:false};
+if(!state.dev)state.dev={infiniteMoney:false,instantOpen:false,savedCoins:state.coins};if(typeof state.dev.savedCoins!=='number')state.dev.savedCoins=state.coins;
 const upgradeCost=d=>Math.floor(d.base*Math.pow(1.42,state.upgrades[d.id]));
 const power=()=>1+state.upgrades.value*.18+state.upgrades.idle*.025+state.upgrades.mastery*.03;
 const luck=()=>state.upgrades.luck*1.25;
@@ -172,7 +172,7 @@ function openBox(){
  const firstBonus=firstFind?1+state.upgrades.collector*.08:1;
  let reward=Math.floor(base*power()*boxes[state.box][3]*(1+state.upgrades.idle*.05+streakBoost)*firstBonus+state.upgrades.salvage*2);
  if(jackpot)reward*=2;
- state.coins+=reward;state.totalEarned+=reward;state.opened++;state.best=rarity;
+ if(!state.dev.infiniteMoney)state.coins+=reward;state.totalEarned+=reward;state.opened++;state.best=rarity;
  state.itemCounts[key]=(state.itemCounts[key]||0)+1;
  state.last=item+'  '+rarity+(jackpot?' 🎰 JACKPOT!':'')+(firstFind?' ✨ FIRST FIND':'')+'  +'+fmt(reward)+' coins';
  state.activeBox=false;state.taps=0;$('reward').textContent=item;$('lootCaption').textContent=rarity+' DROP';
@@ -181,7 +181,7 @@ function openBox(){
 $('crate').onclick=openBox;
 $('settingsBtn').onclick=()=>{document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));$('settings').classList.remove('hidden');document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));};
 $('devUnlock').onclick=()=>{if($('devPassword').value==='BOXDEV2026'){$('devPanel').classList.remove('hidden');notify('Developer panel unlocked');}else notify('Incorrect developer password');};
-$('devInfinite').onclick=()=>{state.dev.infiniteMoney=!state.dev.infiniteMoney;state.coins=state.dev.infiniteMoney?Number.MAX_SAFE_INTEGER:50;$('devInfinite').textContent='♾️ INFINITE MONEY: '+(state.dev.infiniteMoney?'ON':'OFF');$('devInfinite').classList.toggle('enabled',state.dev.infiniteMoney);render();save();};
+$('devInfinite').onclick=()=>{if(!state.dev.infiniteMoney){state.dev.savedCoins=state.coins;state.dev.infiniteMoney=true;state.coins=Number.MAX_SAFE_INTEGER;}else{state.dev.infiniteMoney=false;state.coins=state.dev.savedCoins;}$('devInfinite').textContent='♾️ INFINITE MONEY: '+(state.dev.infiniteMoney?'ON':'OFF');$('devInfinite').classList.toggle('enabled',state.dev.infiniteMoney);render();save();};
 $('devCoins').onclick=()=>{state.coins=Math.min(Number.MAX_SAFE_INTEGER,state.coins+1000000);state.totalEarned+=1000000;render();save();notify('Added 1,000,000 coins');};
 $('devMaxUpgrades').onclick=()=>{upgradeDefs.forEach(d=>state.upgrades[d.id]=50);render();save();notify('All upgrades maxed');};
 $('devUnlockBoxes').onclick=()=>{state.unlocked=boxes.map((_,i)=>i);state.coins=Math.max(state.coins,1000000);render();save();notify('All box tiers unlocked');};
