@@ -63,8 +63,46 @@
 .upgradeCard.affordable .upgradeBuy{background:linear-gradient(180deg,#65c99b,#287e6b);border-color:#9cebc8;color:#092b24}
 .upgradeBuy:disabled{background:#302738;border-color:#51465b;color:#a99db2;opacity:.65}
 @media(min-width:650px){.skillmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body><header><h1>📦 BOX RNG</h1><div style="display:flex;align-items:center;gap:8px"><div class="wallet"><small>YOUR COINS</small><strong id="coins">50</strong></div><button id="settingsBtn" aria-label="Settings">⚙️</button></div></header><main><nav class="tabs"><button class="active" data-tab="home">📦 PLAY</button><button data-tab="shop">🛒 SHOP</button><button data-tab="skills">🌳 PROGRESSION</button><button data-tab="collection">🏆 STATS</button></nav><div class="stats"><div class="stat"><b id="opened">0</b><small>BOXES OPENED</small></div><div class="stat"><b id="power">x1.00</b><small>REWARD POWER</small></div><div class="stat"><b id="luck">0%</b><small>LUCK BONUS</small></div></div>
-<section id="home"><div class="table"><div class="tabletop"><span>YOUR WORKBENCH</span><span id="boxName">WOODEN CRATE</span></div><div class="scene"><div class="reward" id="reward">✨</div><div class="crate" id="crate" role="button" aria-label="Open box"><div class="lid"></div><div class="front"></div><div class="band"></div><div class="lock">★</div></div><div class="result" id="result">Tap the box 10 times to reveal your loot</div></div><div class="bottomrow"><span class="result" id="tapCount">Tap the box 10 times to open it · 0/10</span></div><div class="tabletop"><span>🪙 COIN PILE</span><span id="ownedBox">1 / 10 BOXES</span></div></div></section>
+
+/* Dimensional tabletop props and landscape quick-shop */
+.table{perspective:1100px;background:repeating-linear-gradient(3deg,#95613a 0px,#95613a 28px,#87532f 29px,#87532f 54px);transform-style:preserve-3d}
+.scene{perspective:900px;transform-style:preserve-3d}
+.crate{transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-9deg);width:160px;height:132px;margin:8px 0 14px;filter:drop-shadow(12px 20px 9px #24130dcc);transition:transform .22s}
+.crate:hover{transform:translateY(-5px) rotateX(8deg) rotateY(-9deg)}
+.crate .front{left:7px;top:43px;width:137px;height:78px;background:linear-gradient(105deg,#d18b49 0%,#a96532 45%,#75401f 100%);border:3px solid #633719;box-shadow:inset 0 9px #e3a45e,inset -9px 0 12px #4d2818;transform:translateZ(9px)}
+.crate .lid{left:0;top:0;width:151px;height:49px;background:linear-gradient(145deg,#f2cd86 0%,#c18443 55%,#885026 100%);border:3px solid #6c3d21;box-shadow:0 7px #59321e,inset 0 3px #ffe0a5;transform:translateZ(13px) skewY(-9deg)}
+.crate .crateTop{position:absolute;left:8px;top:0;width:139px;height:46px;background:linear-gradient(135deg,#f0c77e,#bd8144 65%,#89532d);border:3px solid #704322;border-radius:7px;transform:rotateX(58deg) translateY(-16px) translateZ(9px);transform-origin:bottom;box-shadow:inset 0 0 0 3px #e8b66c}
+.crate .rightFace{position:absolute;top:44px;left:143px;width:18px;height:77px;background:linear-gradient(90deg,#75401f,#482514);transform:skewY(-12deg);border:2px solid #633719;border-left:0;border-radius:0 5px 8px 0}
+.crate .band{left:68px;top:3px;height:116px;width:17px;background:linear-gradient(90deg,#fff0a7,#d99d37 40%,#9a621e 60%,#ffe39a)}
+.crate .lock{left:60px;top:48px;box-shadow:0 3px 5px #3c2412}
+.crate.opening .lid{animation:lid3d .7s cubic-bezier(.2,.8,.2,1) forwards}
+.crate.opening .crateTop{animation:top3d .7s ease forwards}
+@keyframes lid3d{to{transform:translate3d(25px,-70px,45px) rotate(-24deg) skewY(-9deg)}}
+@keyframes top3d{to{transform:rotateX(58deg) translateY(-78px) translateZ(30px) rotateZ(-14deg);opacity:.9}}
+.lootDisplay{position:relative;z-index:2;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;perspective:500px}
+.reward{font-size:54px;min-height:60px;min-width:74px;display:grid;place-items:center;filter:drop-shadow(0 8px 5px #24140c);transform:rotateX(12deg);text-shadow:0 3px 0 #5b3b24;animation:lootFloat 2.4s ease-in-out infinite}
+.lootCaption{font-size:9px;letter-spacing:1.5px;color:#ffe0b4;text-shadow:0 2px #4c2b18;font-weight:900}
+@keyframes lootFloat{0%,100%{transform:translateY(0) rotateX(12deg)}50%{transform:translateY(-5px) rotateX(12deg)}}
+#landscapeShop{display:none}
+@media(orientation:landscape) and (min-width:600px){
+ main{max-width:1400px;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,340px);grid-template-rows:auto auto 1fr;gap:0 14px;align-items:start}
+ .tabs{grid-column:1/-1;grid-row:1}
+ .stats{grid-column:1/-1;grid-row:2}
+ #home{grid-column:1;grid-row:3;min-width:0}
+ #home .table{min-height:calc(100vh - 190px);max-height:680px}
+ #home .scene{min-height:250px;flex:1}
+ #landscapeShop{display:block;grid-column:2;grid-row:3;position:sticky;top:66px;max-height:calc(100vh - 85px);overflow:auto;margin-top:8px;padding:12px}
+ #landscapeShop h2{font-size:16px;margin:0}
+ #landscapeShop .grid{grid-template-columns:1fr;gap:7px}
+ #landscapeShop .item{padding:8px}
+ #landscapeShop .item b{font-size:12px}
+ #landscapeShop .item small{font-size:10px;margin:3px 0 6px}
+ #landscapeShop .item button{padding:7px}
+ #shop{grid-column:1/-1}
+}
+@media(orientation:portrait){#landscapeShop{display:none}}
+</style></head><body><header><h1>📦 BOX RNG</h1><div style="display:flex;align-items:center;gap:8px"><div class="wallet"><small>YOUR COINS</small><strong id="coins">50</strong></div><button id="settingsBtn" aria-label="Settings">⚙️</button></div></header><main><nav class="tabs"><button class="active" data-tab="home">📦 PLAY</button><button data-tab="shop">🛒 SHOP</button><button data-tab="skills">🌳 PROGRESSION</button><button data-tab="collection">🏆 STATS</button></nav><aside id="landscapeShop" class="panel"><div class="sideShopHead"><div><div class="eyebrow">QUICK ACCESS</div><h2>🛒 BOX SHOP</h2></div><small>LANDSCAPE</small></div><div id="landscapeCrateList" class="grid"></div></aside><div class="stats"><div class="stat"><b id="opened">0</b><small>BOXES OPENED</small></div><div class="stat"><b id="power">x1.00</b><small>REWARD POWER</small></div><div class="stat"><b id="luck">0%</b><small>LUCK BONUS</small></div></div>
+<section id="home"><div class="table"><div class="tabletop"><span>YOUR WORKBENCH</span><span id="boxName">WOODEN CRATE</span></div><div class="scene"><div class="lootDisplay" id="lootDisplay"><div class="reward" id="reward">✨</div><div class="lootCaption" id="lootCaption">YOUR LOOT APPEARS HERE</div></div><div class="crate" id="crate" role="button" aria-label="Open box"><div class="crateTop"></div><div class="lid"></div><div class="front"></div><div class="rightFace"></div><div class="band"></div><div class="lock">★</div></div><div class="result" id="result">Tap the box 10 times to reveal your loot</div></div><div class="bottomrow"><span class="result" id="tapCount">Tap the box 10 times to open it · 0/10</span></div><div class="tabletop"><span>🪙 COIN PILE</span><span id="ownedBox">1 / 10 BOXES</span></div></div></section>
 <section id="shop" class="hidden"><div class="panel"><h2>🛒 Box Shop</h2><p class="muted">Buy a box to place it on your workbench. You can only have one box on the table at a time. Open it to unlock your next purchase.</p><div class="grid" id="crateList"></div></div><div class="panel"><h2>💡 Shop tips</h2><div class="item"><b>Higher-tier boxes</b><small>Cost more coins, but their loot has a higher payout multiplier.</small></div></div></section>
 <section id="skills" class="hidden"><div class="panel skillPanel"><div class="skillHeading"><div><div class="eyebrow">UPGRADE LAB</div><h2>Skill Tree</h2><p class="muted">Upgrade each stat repeatedly. Every level strengthens the same node.</p></div><div class="treeRank"><b id="upgradeCount">0</b><small>TOTAL LEVELS</small></div></div><div class="treeLegend"><span><i class="legendDot ready"></i> Affordable</span><span><i class="legendDot lockedDot"></i> Need coins</span></div><div class="skillmap" id="skillmap"></div></div></section>
 <section id="settings" class="hidden"><div class="panel"><h2>⚙️ Settings</h2><p class="muted">Game options and developer access.</p><div class="item"><b>Developer password</b><small>Enter a password to reveal the local developer panel.</small><input id="devPassword" type="password" placeholder="Enter developer password" style="width:100%;padding:11px;border-radius:9px;background:#201927;color:white;border:1px solid #665173;margin:8px 0"><button id="devUnlock">UNLOCK DEVELOPER PANEL</button><div id="devPanel" class="hidden"><small>Developer panel enabled on this device.</small><button id="devCoins">+10,000 COINS</button><button id="devReset">RESET SAVE</button></div></div></div></section>
@@ -110,6 +148,7 @@ function render(){
  $('tapCount').textContent=state.activeBox?'Tap the box '+tapsRequired()+' times to open it · '+state.taps+'/'+tapsRequired():'Your box is gone. Buy another one below.';
  $('result').textContent=state.last;
  $('crateList').innerHTML=boxes.map((b,i)=>'<div class="item"><b>'+b[1]+' '+b[0]+'</b><small>Spawn cost: '+(b[2]===0?'FREE':fmt(boxCost(i))+' coins')+' · x'+b[3]+' payout</small><button data-spawn="'+i+'" '+(!state.activeBox&&state.coins>=b[2]?'':'disabled')+'>'+(state.activeBox?'BOX ON TABLE':'SPAWN BOX')+'</button></div>').join('');
+ const shopMarkup=boxes.map((b,i)=>'<div class="item"><b>'+b[1]+' '+b[0]+'</b><small>Spawn cost: '+(b[2]===0?'FREE':fmt(boxCost(i))+' coins')+' · x'+b[3]+' payout</small><button data-spawn="'+i+'" '+(!state.activeBox&&state.coins>=boxCost(i)?'':'disabled')+'>'+(state.activeBox?'BOX ON TABLE':'SPAWN BOX')+'</button></div>').join('');$('crateList').innerHTML=shopMarkup;$('landscapeCrateList').innerHTML=shopMarkup;
  $('upgradeCount').textContent=upgradeDefs.reduce((n,d)=>n+state.upgrades[d.id],0);
  $('skillmap').innerHTML=upgradeDefs.map((d,i)=>{const level=state.upgrades[d.id],cost=upgradeCost(d),affordable=state.coins>=cost;return '<article class="upgradeCard '+(affordable?'affordable':'')+'" style="--accent:'+d.color+'"><div class="upgradePath">'+(i===0?'CORE NODE':'BRANCH '+String(i).padStart(2,'0'))+'</div><div class="upgradeTop"><div class="upgradeIcon">'+d.icon+'</div><div class="upgradeTitle"><h3>'+d.name+'</h3><p>'+d.desc+'</p></div></div><div class="upgradeLevel"><span>LEVEL <b>'+level+'</b></span><span class="levelCap">MAX 50</span></div><div class="levelTrack"><span style="width:'+(level/50*100)+'%"></span></div><div class="upgradeEffect">'+d.effect(level)+'</div><button class="upgradeBuy" data-upgrade="'+d.id+'" '+(level>=50||!affordable?'disabled':'')+'>'+(level>=50?'MAX LEVEL':'UPGRADE · 🪙 '+fmt(cost))+'</button></article>'}).join('');
  $('collectionStats').innerHTML='<div class="grid">'+[['Boxes opened',state.opened],['Total coins earned',fmt(state.totalEarned)],['Best rarity',state.best],['Upgrade levels',upgradeDefs.reduce((n,d)=>n+state.upgrades[d.id],0)],['Current box',boxes[state.box][0]],['Reward multiplier','x'+(power()*boxes[state.box][3]).toFixed(2)]].map(x=>'<div class="item"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div><h3>Loot collection</h3>'+Object.entries(state.itemCounts).map(([k,v])=>'<div class="item">'+k+' × '+v+'</div>').join('');
@@ -135,7 +174,7 @@ function openBox(){
  state.coins+=reward;state.totalEarned+=reward;state.opened++;state.best=rarity;
  state.itemCounts[key]=(state.itemCounts[key]||0)+1;
  state.last=item+'  '+rarity+(jackpot?' 🎰 JACKPOT!':'')+(firstFind?' ✨ FIRST FIND':'')+'  +'+fmt(reward)+' coins';
- state.activeBox=false;state.taps=0;$('reward').textContent=item;
+ state.activeBox=false;state.taps=0;$('reward').textContent=item;$('lootCaption').textContent=rarity+' DROP';
  render();save();
 }
 $('crate').onclick=openBox;
@@ -146,7 +185,7 @@ $('devReset').onclick=()=>{localStorage.removeItem('boxrng-save');location.reloa
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-spawn],[data-upgrade],[data-tab]');if(!b)return;
  if(b.dataset.tab){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));return;}
- if(b.dataset.spawn!==undefined){const i=+b.dataset.spawn;if(state.activeBox)return;const cost=boxCost(i);if(state.coins<cost){notify('Not enough coins');return;}state.coins-=cost;state.box=i;state.activeBox=true;state.taps=0;state.last='Your '+boxes[i][0]+' is ready. Tap it 10 times!';$('reward').textContent='✨';render();save();return;}
+ if(b.dataset.spawn!==undefined){const i=+b.dataset.spawn;if(state.activeBox)return;const cost=boxCost(i);if(state.coins<cost){notify('Not enough coins');return;}state.coins-=cost;state.box=i;state.activeBox=true;state.taps=0;state.last='Your '+boxes[i][0]+' is ready. Tap it '+tapsRequired()+' times!';$('reward').textContent='✨';$('lootCaption').textContent='YOUR LOOT APPEARS HERE';render();save();return;}
  if(b.dataset.upgrade){const d=upgradeDefs.find(x=>x.id===b.dataset.upgrade);if(!d)return;const level=state.upgrades[d.id],cost=upgradeCost(d);if(level>=50){notify('That upgrade is max level');return;}if(state.coins<cost){notify('Not enough coins');return;}state.coins-=cost;state.upgrades[d.id]++;render();save();notify(d.name+' upgraded to level '+state.upgrades[d.id]+'!');}
 });
 render();
